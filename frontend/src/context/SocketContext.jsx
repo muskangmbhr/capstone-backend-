@@ -7,7 +7,7 @@ export function SocketProvider({ children }) {
   const [socket, setSocket] = useState(null);
 
   useEffect(() => {
-    const s = io('http://localhost:5000', {
+  const s = io(import.meta.env.VITE_API_URL || 'http://localhost:5000', {
       transports: ['websocket', 'polling'],
     });
     setSocket(s);
